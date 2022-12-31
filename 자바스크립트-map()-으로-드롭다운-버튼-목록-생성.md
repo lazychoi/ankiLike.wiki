@@ -18,13 +18,12 @@ for(let i=0; i<roots.length; i++)
 // 3
 ```
 
-## [활용 예제] html 드롭다운 목록 만들기
+## [프로젝트 활용] html 폰트 드롭다운 목록 만들기
 
 html 파일에서 select >> option 태그를 넣지 않고 자바스크립트 코드로 만들어 넣으면 필요할 때마다 바꾸기 편리하다.
 
 ```html
 <select name="" id="fontName" class="option-button"></select>
-<select name="" id="fontSize" class="option-button"></select>
 ```
 
 ```javascript
@@ -43,4 +42,24 @@ fontList.map( (value) =>
     option.innerHTML = value;                      // <option value="Noto Sans KR">Noto Sans KR</option>
     fontName.appendChild(option);                  // <select name="" id="fontName" class="option-button"><option...... </option> </select>
 });
+```
+
+## [프로젝트 활용] html 폰트 사이즈 드롭다운 목록 만들기
+
+```html
+<select name="" id="fontSize" class="option-button"></select>
+```
+
+```javascript
+const fontSizeRef = document.getElementById("fontSize");
+
+// 폰트 크기 드롭다운 버튼에 숫자 크기(1~7) 추가
+    for( let i=1; i<=100; i++){
+    let option = document.createElement("option");
+    option.value = i;
+    option.innerHTML = i;
+    fontSizeRef.appendChild(option);
+}
+// 기본 폰트 크기 설정
+fontSizeRef.value = 16;
 ```
