@@ -3,27 +3,44 @@ map()은 배열의 각 요소를 함수에 전달하고 반환받은 결과를 �
 
 `배열.map( 콜백함수(요소) );`
 
-## 예제
+## [기본 예제] 배열 각 숫자의 제곱근 구하기
 
-### 배열의 각 숫자의 제곱근 구하기
+```javascript
+let numbers = [1, 4, 9];
+let roots = numbers.map(Math.sqrt);
+for(let i=0; i<roots.length; i++)
+{
+    console.log(roots[i]);
+}
+// 결과
+// 1
+// 2
+// 3
+```
+
+## [활용 예제] html 드롭다운 목록 만들기
+
+html 파일에서 select >> option 태그를 넣지 않고 자바스크립트 코드로 만들어 넣으면 필요할 때마다 바꾸기 편리하다.
 
 ```html
-<div class="display"></div>
-<script>
-    let numbers = [1, 4, 9];
-    let roots = numbers.map(Math.sqrt);
-    for(let i=0; i<roots.length; i++)
-    {
-        document.querySelector(".display").innerText = roots[i];
-    }
-</script>
+<select name="" id="fontName" class="option-button"></select>
+<select name="" id="fontSize" class="option-button"></select>
 ```
-<div class="display"></div>
-<script>
-    let numbers = [1, 4, 9];
-    let roots = numbers.map(Math.sqrt);
-    for(let i=0; i<roots.length; i++)
-    {
-        document.querySelector(".display").innerText = roots[i];
-    }
-</script>
+
+```javascript
+// 드롭다운 목록에 넣을 폰트명을 배열에 담는다.(구글 웹폰트를 사용해 CSS 파일에 import 되어 있어야 한다.)
+const fontList = [ "Dancing Script", "Dongle", "East Sea Dokdo", 
+        "Kdam Thmor Pro", "Nanum Myeongjo", "Noto Sans KR", "Single Day", 
+        "Arial", "Verdana", "Times New Roman", "Garamond", 
+        "Georgia", "Courier New", "cursive"];
+
+const fontName = document.getElementById("fontName");
+
+fontList.map( (value) => 
+{
+    let option = document.createElement("option"); // <option></option>
+    option.value = value;                          // <option value="Noto Sans KR"></option>
+    option.innerHTML = value;                      // <option value="Noto Sans KR">Noto Sans KR</option>
+    fontName.appendChild(option);                  // <select name="" id="fontName" class="option-button"><option...... </option> </select>
+});
+```
