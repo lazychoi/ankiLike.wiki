@@ -1,5 +1,3 @@
-# 선택 영역의 부모 태그 가져오기(Selection Object 분석)
-
 텍스트 모양을 바꾸려면 선택 영역의 위치를 파악하는 게 중요하다. 선택한 텍스트를 감싸고 있는 태그를 가져와야 이를 활용해 원하는 모양으로 바꿀 수 있다. 이 때 사용되는 메소드는 `window.getSelection()`이다. `document.getSelection()`과 같다.
 
 - [mdn 문서 정의](https://developer.mozilla.org/ko/docs/Web/API/Selection) : 사용자가 선택한 범위나 현재 위치를 나타내는 `Selection` object를 반환한다. 매개변수는 없다.
